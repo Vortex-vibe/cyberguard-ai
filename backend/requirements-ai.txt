@@ -1,0 +1,6 @@
+# Optional AI extras. The app runs without these (TF-IDF retrieval +
+# extractive assistant fallback). Install only if you want the
+# ChromaDB/Sentence-Transformers retrieval path and/or Gemini answers.
+chromadb==0.5.23
+sentence-transformers==3.3.1
+google-generativeai==0.8.3

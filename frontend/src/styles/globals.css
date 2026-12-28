@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dual-mode design tokens (user spec) */
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --cg-canvas: #0B0F19; --cg-card: #111827; --cg-hover: #1F2937;
+  --cg-border: #1F2937; --cg-text: #F9FAFB; --cg-muted: #9CA3AF;
+  --cg-inbound: #06B6D4; --cg-clean: #10B981;
+  --cg-critical: #EF4444; --cg-high: #F97316; --cg-medium: #EAB308; --cg-normal: #10B981;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --cg-canvas: #F8FAFC; --cg-card: #FFFFFF; --cg-hover: #F1F5F9;
+  --cg-border: #E2E8F0; --cg-text: #0F172A; --cg-muted: #64748B;
+  --cg-inbound: #0284C7; --cg-clean: #0D9488;
+  --cg-critical: #EF4444; --cg-high: #F97316; --cg-medium: #EAB308; --cg-normal: #10B981;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cg-canvas); color: var(--cg-text);
+  font-family: var(--font-inter), Inter, ui-sans-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background-color .25s ease, color .25s ease;
+}
+.font-mono, code, kbd { font-family: var(--font-mono), "JetBrains Mono", "Fira Code", monospace; }
+::selection { background: var(--cg-inbound); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--cg-canvas); }
+::-webkit-scrollbar-thumb { background: var(--cg-hover); border-radius: 8px; border: 2px solid var(--cg-canvas); }
+* { scrollbar-width: thin; scrollbar-color: var(--cg-hover) var(--cg-canvas); }
+.glass { background: var(--cg-card); border: 1px solid var(--cg-border); transition: background-color .25s ease, border-color .25s ease; }
+.grid-bg {
+  background-image: linear-gradient(color-mix(in srgb, var(--cg-muted) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cg-muted) 7%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Light-mode bridge for legacy dark utility classes on secondary pages */
+:root[data-theme="light"] .text-white { color: var(--cg-text) !important; }
+:root[data-theme="light"] .text-slate-100, :root[data-theme="light"] .text-slate-200,
+:root[data-theme="light"] .text-slate-300 { color: #1E293B !important; }
+:root[data-theme="light"] .text-slate-400, :root[data-theme="light"] .text-slate-500,
+:root[data-theme="light"] .text-slate-600 { color: var(--cg-muted) !important; }
+:root[data-theme="light"] .border-white\/10, :root[data-theme="light"] .border-white\/15,
+:root[data-theme="light"] .border-white\/\[0\.07\], :root[data-theme="light"] .border-white\/\[0\.06\],
+:root[data-theme="light"] .border-white\/\[0\.04\], :root[data-theme="light"] .border-white\/\[0\.08\] { border-color: var(--cg-border) !important; }
+:root[data-theme="light"] .bg-white\/\[0\.02\], :root[data-theme="light"] .bg-white\/\[0\.03\],
+:root[data-theme="light"] .bg-white\/\[0\.04\], :root[data-theme="light"] .bg-white\/\[0\.06\] { background-color: var(--cg-hover) !important; }
+:root[data-theme="light"] .hover\:bg-white\/\[0\.02\]:hover, :root[data-theme="light"] .hover\:bg-white\/\[0\.04\]:hover { background-color: var(--cg-hover) !important; }
+:root[data-theme="light"] .hover\:text-white:hover { color: var(--cg-text) !important; }
+
+/* Landing page follows the theme too (designed light, adapted dark) */
+:root[data-theme="dark"] .landing-root { background: var(--cg-canvas) !important; color: var(--cg-text) !important; }
+:root[data-theme="dark"] .landing-root [class*="bg-white"] { background-color: var(--cg-card) !important; }
+:root[data-theme="dark"] .landing-root [class*="bg-[#F7F8FA]"], :root[data-theme="dark"] .landing-root [class*="bg-slate-50"] { background-color: var(--cg-canvas) !important; }
+:root[data-theme="dark"] .landing-root [class*="border-slate-200"], :root[data-theme="dark"] .landing-root [class*="divide-slate-200"] > * { border-color: var(--cg-border) !important; }
+:root[data-theme="dark"] .landing-root [class*="bg-slate-200"] { background-color: var(--cg-border) !important; }
+:root[data-theme="dark"] .landing-root .text-slate-600, :root[data-theme="dark"] .landing-root .text-slate-500 { color: var(--cg-muted) !important; }
+:root[data-theme="dark"] .landing-root [class*="text-[#0A1F33]"] { color: var(--cg-text) !important; }
+:root[data-theme="dark"] .landing-root [class*="border-slate-300"] { border-color: var(--cg-border) !important; }

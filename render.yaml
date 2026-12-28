@@ -1,0 +1,32 @@
+# Permanent free-tier deployment for the CyberGuard AI backend on Render.
+# Create at https://dashboard.render.com -> New -> Blueprint, or New -> Web Service
+# pointing at this repository. The frontend is deployed separately on Vercel.
+services:
+  - type: web
+    name: cyberguard-ai-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://cyberguard-ai-dsu.vercel.app,https://cyberguard-ai-platform-beta.vercel.app,http://localhost:3000
+      # Gemini AI assistant: set the real key in the Render dashboard
+      # (service -> Environment -> GEMINI_API_KEY). sync:false keeps it out of git.
+      - key: GEMINI_API_KEY
+        sync: false
+      # Administrator: set both in the Render dashboard (Environment).
+      # No default admin password exists; seed.py skips admin creation
+      # when these are unset.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
