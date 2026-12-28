@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+backend/*.db
+backend/generated_reports/
+node_modules/
+frontend/.next/
+frontend/out/
+*.log
+.DS_Store
+.env.local
+frontend/.env.local

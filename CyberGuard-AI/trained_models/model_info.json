@@ -1,0 +1,144 @@
+{
+  "version": "rf-20261222164841",
+  "algorithm": "RandomForestClassifier (120 trees) + IsolationForest (100 trees)",
+  "labels": [
+    "BENIGN",
+    "BOT"
+  ],
+  "features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Fwd IAT Mean",
+    "Bwd IAT Mean",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "PSH Flag Count",
+    "RST Flag Count",
+    "Average Packet Size",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "Active Mean",
+    "Idle Mean"
+  ],
+  "metrics": {
+    "accuracy": 0.9087,
+    "precision": 0.9129,
+    "recall": 0.8282,
+    "f1": 0.8685,
+    "confusion_matrix": [
+      [
+        486,
+        23
+      ],
+      [
+        50,
+        241
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "BENIGN",
+      "BOT"
+    ],
+    "holdout_rows": 800,
+    "train_rows": 3200
+  },
+  "feature_importance": [
+    {
+      "feature": "Packet Length Std",
+      "importance": 0.14
+    },
+    {
+      "feature": "Average Packet Size",
+      "importance": 0.0925
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "importance": 0.0906
+    },
+    {
+      "feature": "Packet Length Mean",
+      "importance": 0.0811
+    },
+    {
+      "feature": "Flow Duration",
+      "importance": 0.079
+    },
+    {
+      "feature": "SYN Flag Count",
+      "importance": 0.0628
+    },
+    {
+      "feature": "Active Mean",
+      "importance": 0.0617
+    },
+    {
+      "feature": "Flow Packets/s",
+      "importance": 0.0442
+    },
+    {
+      "feature": "PSH Flag Count",
+      "importance": 0.0417
+    },
+    {
+      "feature": "ACK Flag Count",
+      "importance": 0.0359
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "importance": 0.0355
+    },
+    {
+      "feature": "Idle Mean",
+      "importance": 0.0355
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "importance": 0.035
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "importance": 0.0324
+    },
+    {
+      "feature": "Total Backward Packets",
+      "importance": 0.0236
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "importance": 0.0221
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "importance": 0.0203
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "importance": 0.0197
+    },
+    {
+      "feature": "Init_Win_bytes_backward",
+      "importance": 0.0185
+    },
+    {
+      "feature": "RST Flag Count",
+      "importance": 0.017
+    },
+    {
+      "feature": "Init_Win_bytes_forward",
+      "importance": 0.0109
+    }
+  ],
+  "dataset": "Deterministically simulated CIC-IDS2017-style sample (4000 rows, BENIGN/BOT, seeded) -- NOT the real CIC-IDS2017 dataset.",
+  "limitations": "Trained on simulated data; metrics describe performance on a held-out simulated split only and do not estimate real-world detection rates. Retrain on real labelled traffic before any operational use.",
+  "contamination": 0.08,
+  "trained_at": "2026-12-22T16:48:41.400272+00:00",
+  "status": "active"
+}
