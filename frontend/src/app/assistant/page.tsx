@@ -17,6 +17,75 @@ interface Message {
   disclaimer?: string;
 }
 
+// Minimal, safe formatting for assistant answers: paragraphs, headings,
+// bullet/numbered lists, **bold** and `code`. Rendered as React elements
+// only — never raw HTML — so model output cannot inject markup.
+function renderInline(text: string, keyPrefix: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean);
+  return parts.map((part, i) => {
+    const key = `${keyPrefix}-${i}`;
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={key} className="font-semibold">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code key={key} className="rounded bg-[var(--cg-hover)] px-1 py-0.5 font-mono text-[13px]">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={key}>{part}</span>;
+  });
+}
+
+function AssistantText({ text }: { text: string }) {
+  const lines = text.split("\n");
+  const blocks: React.ReactNode[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+
+  const flushList = () => {
+    if (!list) return;
+    const items = list.items.map((item, i) => (
+      <li key={i} className="leading-relaxed">{renderInline(item, `li-${blocks.length}-${i}`)}</li>
+    ));
+    blocks.push(
+      list.ordered ? (
+        <ol key={`b-${blocks.length}`} className="list-decimal space-y-1 pl-5">{items}</ol>
+      ) : (
+        <ul key={`b-${blocks.length}`} className="list-disc space-y-1 pl-5">{items}</ul>
+      ),
+    );
+    list = null;
+  };
+
+  lines.forEach((raw, idx) => {
+    const line = raw.trim();
+    const bullet = line.match(/^[-*•]\s+(.*)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    const heading = line.match(/^#{1,4}\s+(.*)$/);
+    if (bullet || numbered) {
+      const ordered = Boolean(numbered);
+      if (!list || list.ordered !== ordered) { flushList(); list = { ordered, items: [] }; }
+      list.items.push((bullet ?? numbered)![1]);
+      return;
+    }
+    flushList();
+    if (!line) return;
+    if (heading) {
+      blocks.push(
+        <p key={`b-${idx}`} className="pt-1 font-semibold">{renderInline(heading[1], `h-${idx}`)}</p>,
+      );
+    } else {
+      blocks.push(
+        <p key={`b-${idx}`} className="leading-relaxed">{renderInline(line, `p-${idx}`)}</p>,
+      );
+    }
+  });
+  flushList();
+
+  return <div className="space-y-2 text-sm text-[var(--cg-text)]">{blocks}</div>;
+}
+
 const SUGGESTED = [
   "What can this website do? Give me a tour.",
   "What does a BOT classification actually mean?",
@@ -89,7 +158,11 @@ export default function AssistantPage() {
                 </div>
                 <div className={cn("max-w-[85%] rounded-2xl px-4 py-3",
                   m.role === "user" ? "bg-[var(--cg-inbound)]" : "border border-[var(--cg-border)] bg-[var(--cg-canvas)]")}>
-                  <p style={m.role === "user" ? { color: "#fff" } : undefined} className={cn("whitespace-pre-wrap text-sm leading-relaxed", m.role !== "user" && "text-[var(--cg-text)]")}>{m.text}</p>
+                  {m.role === "user" ? (
+                    <p style={{ color: "#fff" }} className="whitespace-pre-wrap text-sm leading-relaxed">{m.text}</p>
+                  ) : (
+                    <AssistantText text={m.text} />
+                  )}
                   {m.engine && (
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <Badge className={m.engine === "gemini" ? undefined : "border-violet-400/30 bg-violet-500/10 text-violet-300"}>
