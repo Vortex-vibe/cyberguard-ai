@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { AlertTriangle, Inbox, Loader2, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { cn } from "@/utils/format";
 
 export { btnGhost, btnPrimary, inputCls, labelCls, panelCls } from "@/utils/classes";
@@ -103,8 +103,19 @@ export function Pagination({ page, pageSize, total, onPage }: {
 }
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}
+      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <motion.div initial={{ opacity: 0, scale: 0.97, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
         className="glass max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl p-6 shadow-panel sm:rounded-3xl">
         <div className="mb-4 flex items-start justify-between gap-4">
