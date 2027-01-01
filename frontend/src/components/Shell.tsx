@@ -99,6 +99,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           const Icon = item.icon;
           return (
             <Link key={item.href} href={item.href} title={rail ? item.label : undefined}
+              aria-label={rail ? item.label : undefined} aria-current={active ? "page" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition",
                 rail && "justify-center px-2",
@@ -219,6 +220,10 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[var(--cg-canvas)] text-[var(--cg-text)]">
+      <a href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:border focus:border-[var(--cg-border)] focus:bg-[var(--cg-card)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--cg-text)]">
+        Skip to main content
+      </a>
       <header className="sticky top-0 z-40 border-b border-[var(--cg-border)] bg-[var(--cg-canvas)]/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="mb-3 flex items-center justify-between">
           <Logo size={32} />
@@ -253,7 +258,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-40 hidden border-b border-[var(--cg-border)] bg-[var(--cg-canvas)]/95 px-8 py-3 backdrop-blur lg:block">
           {utilityBar}
         </header>
-        <main className="relative mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main id="main-content" tabIndex={-1} className="relative mx-auto w-full max-w-[1500px] px-4 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-8">
           {children}
           <footer className="mt-12 border-t border-[var(--cg-border)] pt-4 text-xs text-[var(--cg-muted)]">
             CyberGuard AI · Live Traffic = real requests to this server, not local packet capture.

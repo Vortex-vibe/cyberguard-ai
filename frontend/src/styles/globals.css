@@ -38,6 +38,20 @@ body {
 }
 input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
+/* Keyboard users get a clearly visible focus ring; mouse clicks stay clean. */
+a:focus-visible, button:focus-visible, select:focus-visible {
+  outline: 2px solid var(--cg-inbound); outline-offset: 2px;
+}
+
+/* Respect people who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Light-mode bridge for legacy dark utility classes on secondary pages */
 :root[data-theme="light"] .text-white { color: var(--cg-text) !important; }
 :root[data-theme="light"] .text-slate-100, :root[data-theme="light"] .text-slate-200,
