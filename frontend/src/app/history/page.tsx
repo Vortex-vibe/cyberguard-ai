@@ -84,7 +84,7 @@ export default function HistoryPage() {
               </div>
               <Pagination page={page} pageSize={PAGE_SIZE} total={sessions.data.total} onPage={setPage} />
             </>
-          ) : <EmptyState title="No sessions in history" hint="Upload a traffic CSV to start building history." />}
+          ) : <EmptyState title="No sessions in history" hint="Upload a traffic CSV to start building history." action={{ label: "Analyse traffic", href: "/traffic" }} />}
       </section>
     </Shell>
   );

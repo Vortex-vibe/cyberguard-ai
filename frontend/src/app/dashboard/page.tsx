@@ -183,7 +183,7 @@ export default function DashboardPage() {
           {dash.isLoading ? <Spinner label="Loading…" /> : d && (
             <>
               {d.total_records === 0 && (
-                <div className="mt-5"><EmptyState title="No uploads yet" hint="Analyse a CSV to see results here." /></div>
+                <div className="mt-5"><EmptyState title="No uploads yet" hint="Analyse a traffic CSV to see results here." action={{ label: "Analyse traffic", href: "/traffic" }} /></div>
               )}
               <div className="mt-5 grid gap-5 xl:grid-cols-2">
                 <ChartCard title="Uploads / day">

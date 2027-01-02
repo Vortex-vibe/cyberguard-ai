@@ -1,11 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
 import { AlertTriangle, Inbox, Loader2, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, type ReactNode } from "react";
 import { cn } from "@/utils/format";
 
 export { btnGhost, btnPrimary, inputCls, labelCls, panelCls } from "@/utils/classes";
-import { btnGhost, panelCls } from "@/utils/classes";
+import { btnGhost, btnPrimary, panelCls } from "@/utils/classes";
 
 export function Badge({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -24,12 +25,15 @@ export function Spinner({ label = "Loading…" }: { label?: string }) {
   );
 }
 
-export function EmptyState({ title, hint }: { title: string; hint?: string }) {
+export function EmptyState({ title, hint, action }: {
+  title: string; hint?: string; action?: { label: string; href: string };
+}) {
   return (
     <div className="flex flex-col items-center gap-2 py-12 text-center">
-      <Inbox className="h-9 w-9 text-[var(--cg-muted)]" />
+      <Inbox className="h-9 w-9 text-[var(--cg-muted)]" aria-hidden="true" />
       <p className="font-medium text-[var(--cg-text)]">{title}</p>
       {hint && <p className="max-w-md text-sm text-[var(--cg-muted)]">{hint}</p>}
+      {action && <Link href={action.href} className={`${btnPrimary} mt-3`}>{action.label}</Link>}
     </div>
   );
 }
